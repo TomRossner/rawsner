@@ -1,8 +1,11 @@
 <div align="center">
 
-<img src="build/icon.png" alt="Rawsner logo" width="128">
-
-# Rawsner
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="branding/rawsner-cover.png">
+    <img src="branding/rawsner-cover-light.png" alt="Rawsner" width="640">
+  </picture>
+</h1>
 
 **Turn camera raw files into photos you can share.**
 
