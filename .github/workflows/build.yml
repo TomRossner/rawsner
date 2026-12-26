@@ -70,8 +70,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          # The part of the changelog about this version
-          awk -v version="${GITHUB_REF_NAME#v}" '/^## /{ on = ($2 == version); next } on' CHANGELOG.md > notes.md
-          grep -q '^- ' notes.md
-          printf '\n%s\n' "See [how to install](https://github.com/$GITHUB_REPOSITORY#readme)." >> notes.md
-          gh release create "$GITHUB_REF_NAME" --draft --verify-tag --title "Rawsner ${GITHUB_REF_NAME#v}" --notes-file notes.md installers/*
+          version="${GITHUB_REF_NAME#v}"
+          # The part of the changelog about this version, then how to download it
+          awk -v version="$version" '/^## /{ on = ($2 == version); next } on' CHANGELOG.md > changes.md
+          grep -q '^- ' changes.md
+          {
+            echo "## Rawsner v$version"
+            cat changes.md
+            echo
+            sed "s/VERSION/$version/g" .github/release-download.md
+          } > notes.md
+          gh release create "$GITHUB_REF_NAME" --draft --verify-tag --title "Rawsner v$version" --notes-file notes.md installers/*

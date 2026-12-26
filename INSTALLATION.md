@@ -11,7 +11,7 @@ To install the app, see the [README](README.md).
 
 ## Release a new version
 
-1. Add the version and its changes to the top of `CHANGELOG.md`.
+1. Add the version and its changes to the top of `CHANGELOG.md`, in the style described there. They become the release notes and show in the app.
 2. Run `npm version 1.1.0 --no-git-tag-version` with the new number, and commit.
 3. Tag the commit with the same number and push it: `git tag v1.1.0`, then `git push origin HEAD v1.1.0`.
 4. GitHub Actions builds the Windows and Mac installers and attaches them to a **draft** release.

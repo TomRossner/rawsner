@@ -1,5 +1,6 @@
 import { releases } from '../lib/changelog';
 import FooterDialog from './FooterDialog';
+import InlineMarkdown from './InlineMarkdown';
 import { LogoWithEye } from './Logo';
 import UpdateCheck from './UpdateCheck';
 
@@ -21,16 +22,21 @@ export default function Footer() {
               <h2 id={titleId} className="px-6 pt-5 pb-2 text-base font-semibold">Changelog</h2>
               {/* Focusable, so the keyboard can scroll it */}
               <div tabIndex={0} className="max-h-[min(26rem,calc(100vh-12rem))] space-y-6 overflow-y-auto px-6 py-1 -outline-offset-2 select-text">
-                {releases.map(({ version, date, intro, changes }) => (
+                {releases.map(({ version, date, intro, sections }) => (
                   <section key={version}>
                     <h3 className="flex items-baseline justify-between gap-4">
                       <span className="font-semibold tabular-nums">Version {version}</span>
                       {date && <time dateTime={date} className="text-xs text-muted">{day.format(new Date(date))}</time>}
                     </h3>
-                    {intro.map((line) => <p key={line} className="mt-1 text-muted">{line}</p>)}
-                    <ul className="mt-2 list-disc space-y-1.5 pl-4 marker:text-muted">
-                      {changes.map((change) => <li key={change}>{change}</li>)}
-                    </ul>
+                    {intro.map((line) => <p key={line} className="mt-1 text-muted"><InlineMarkdown text={line} /></p>)}
+                    {sections.map(({ title, changes }) => (
+                      <div key={title} className="mt-4">
+                        {title && <h4 className="font-semibold">{title}</h4>}
+                        <ul className="mt-1.5 list-disc space-y-1.5 pl-4 text-muted">
+                          {changes.map((change) => <li key={change}><InlineMarkdown text={change} /></li>)}
+                        </ul>
+                      </div>
+                    ))}
                   </section>
                 ))}
               </div>
