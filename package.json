@@ -1,0 +1,77 @@
+{
+  "name": "rawsner",
+  "productName": "Rawsner",
+  "version": "1.0.0",
+  "description": "Raw to JPEG image converter",
+  "license": "ISC",
+  "author": "Tom Rossner",
+  "type": "module",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc -p server/tsconfig.json && tsc && tsc -p tsconfig.preload.json && npm run build --prefix client",
+    "build:watch": "concurrently \"tsc --watch\" \"tsc -p tsconfig.preload.json --watch\" \"tsc -p server/tsconfig.json --watch\"",
+    "start": "npm run build && cross-env NODE_ENV=production electron .",
+    "dist": "npm run build && electron-builder --publish never",
+    "start:dev": "concurrently \"npm run build:watch\" \"wait-on dist/main.js server/dist/server.js dist/preload.js && cross-env NODE_ENV=development electron .\" \"cd client && npm run dev\"",
+    "dev": "npm run start:dev",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/multer": "^2.0.0",
+    "@types/node": "^25.2.3",
+    "concurrently": "^9.2.1",
+    "cross-env": "^10.1.0",
+    "electron": "^40.4.0",
+    "electron-builder": "^26.18.0",
+    "typescript": "^5.9.3",
+    "wait-on": "^9.0.4"
+  },
+  "dependencies": {
+    "@colorhythm/libraw-wasm": "^1.1.1",
+    "cors": "^2.8.6",
+    "electron-updater": "^6.8.11",
+    "express": "^5.2.1",
+    "multer": "^2.0.2",
+    "sharp": "^0.34.5"
+  },
+  "build": {
+    "appId": "com.tomrossner.rawsner",
+    "copyright": "© 2026 Tom Rossner",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/{main,updates,preload}.js",
+      "server/dist/*.js",
+      "client/dist/**/*",
+      "!**/*.map"
+    ],
+    "asarUnpack": [
+      "**/node_modules/{sharp,@img}/**/*"
+    ],
+    "artifactName": "${productName}-${version}-${os}-${arch}.${ext}",
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "build/icon-mac.png",
+      "category": "public.app-category.photography",
+      "identity": "-",
+      "hardenedRuntime": false
+    },
+    "npmRebuild": false,
+    "publish": {
+      "provider": "github",
+      "owner": "TomRossner",
+      "repo": "rawsner"
+    }
+  }
+}
